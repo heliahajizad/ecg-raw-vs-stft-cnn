@@ -58,9 +58,9 @@ Paired macro-F1 difference (STFT - raw) per seed: [-0.06, -0.036, 0.018, -0.002,
 Mean difference -0.022; STFT better in 1 of 5 seeds.
 Parameters: raw 29988, STFT 23892
 
-![Per-class sensitivity](results/fig_sensitivity.png)
-![Confusion matrices](results/fig_confusion.png)
-![Example beat and its spectrogram](results/fig_example.png)
+![Per-class sensitivity](fig_sensitivity.png)
+![Confusion matrices](fig_confusion.png)
+![Example beat and its spectrogram](fig_example.png)
 
 ## What the results show
 
@@ -71,7 +71,7 @@ Parameters: raw 29988, STFT 23892
 
 ## Limitations
 
-- **Very few patients behind the rare classes.** 93% of training F beats come from record 208, and 94% of test F beats from record 213. Class F is therefore effectively learned from one patient and tested on one other. In the test set, 78% of S beats come from record 232, and 83% of validation S beats come from record 209. Per-class scores for S and F mostly reflect a few individual patients. Per-record counts are saved in `results/results.json`.
+- **Very few patients behind the rare classes.** 93% of training F beats come from record 208, and 94% of test F beats from record 213. Class F is therefore effectively learned from one patient and tested on one other. In the test set, 78% of S beats come from record 232, and 83% of validation S beats come from record 209. Per-class scores for S and F mostly reflect a few individual patients. Per-record counts are saved in `results.json`.
 - Small CNNs, a small hyper-parameter grid, and only 5 seeds.
 - Single lead (MLII) and a single database; no external validation.
 - Beat morphology only. Many published inter-patient systems add RR-interval features; they are deliberately left out here to isolate the effect of the input representation. Numbers are therefore not comparable with such systems.
@@ -93,7 +93,7 @@ Run on Google Colab with a GPU, the full experiment takes roughly an hour. The r
 ## Files
 
 - `ecg_raw_vs_stft.py`: full pipeline (data, split, models, selection, final runs, report)
-- `results/`: `results.json` (all raw numbers, per-record counts, selection log), `results_table.md`, figures
+- `results.json` (all raw numbers, per-record counts, selection log), `results_table.md`, `fig_*.png`: outputs of the run reported above (the script writes them to a `results/` folder when you re-run it)
 - `requirements.txt`
 
 ## References
